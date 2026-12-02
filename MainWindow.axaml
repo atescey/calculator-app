@@ -1,0 +1,163 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        x:Class="TatliHesapMakinesi.MainWindow"
+        Title="Tatlı Hesap Makinesi 🌸"
+        Width="346"
+        Height="536"
+        CanResize="False"
+        WindowStartupLocation="CenterScreen"
+        Background="#FFF0F5"
+        Foreground="#4A2545"
+        FontFamily="SF Pro Rounded, Arial Rounded MT Bold, Inter, Helvetica Neue">
+
+    <Window.Styles>
+        <Style Selector="Button.hesapBtn">
+            <Setter Property="CornerRadius" Value="18" />
+            <Setter Property="BorderThickness" Value="1.5" />
+            <Setter Property="HorizontalAlignment" Value="Stretch" />
+            <Setter Property="VerticalAlignment" Value="Stretch" />
+            <Setter Property="HorizontalContentAlignment" Value="Center" />
+            <Setter Property="VerticalContentAlignment" Value="Center" />
+            <Setter Property="FontSize" Value="21" />
+            <Setter Property="FontWeight" Value="SemiBold" />
+            <Setter Property="Cursor" Value="Hand" />
+            <Setter Property="Focusable" Value="False" />
+            <Setter Property="Foreground" Value="#4A2545" />
+        </Style>
+
+        <Style Selector="Button.sayi">
+            <Setter Property="Background" Value="#FFD1DC" />
+            <Setter Property="BorderBrush" Value="#F8BBD0" />
+        </Style>
+        <Style Selector="Button.sayi:pointerover /template/ ContentPresenter">
+            <Setter Property="Background" Value="#FFC2D1" />
+            <Setter Property="BorderBrush" Value="#F48FB1" />
+            <Setter Property="Foreground" Value="#4A2545" />
+        </Style>
+        <Style Selector="Button.sayi:pressed /template/ ContentPresenter">
+            <Setter Property="Background" Value="#FFB3C6" />
+            <Setter Property="Foreground" Value="#4A2545" />
+        </Style>
+
+        <Style Selector="Button.yardimci">
+            <Setter Property="Background" Value="#FFB7C5" />
+            <Setter Property="BorderBrush" Value="#F59FB3" />
+            <Setter Property="FontSize" Value="19" />
+        </Style>
+        <Style Selector="Button.yardimci:pointerover /template/ ContentPresenter">
+            <Setter Property="Background" Value="#FFA6B8" />
+            <Setter Property="BorderBrush" Value="#F08AA3" />
+            <Setter Property="Foreground" Value="#4A2545" />
+        </Style>
+        <Style Selector="Button.yardimci:pressed /template/ ContentPresenter">
+            <Setter Property="Background" Value="#FF96AC" />
+            <Setter Property="Foreground" Value="#4A2545" />
+        </Style>
+
+        <Style Selector="Button.islem">
+            <Setter Property="Background" Value="#FF9AA2" />
+            <Setter Property="BorderBrush" Value="#F48490" />
+            <Setter Property="FontSize" Value="23" />
+        </Style>
+        <Style Selector="Button.islem:pointerover /template/ ContentPresenter">
+            <Setter Property="Background" Value="#FF8590" />
+            <Setter Property="BorderBrush" Value="#EB707D" />
+            <Setter Property="Foreground" Value="#4A2545" />
+        </Style>
+        <Style Selector="Button.islem:pressed /template/ ContentPresenter">
+            <Setter Property="Background" Value="#F2727F" />
+            <Setter Property="Foreground" Value="#4A2545" />
+        </Style>
+
+        <Style Selector="Button.esittir">
+            <Setter Property="Background" Value="#FF6F91" />
+            <Setter Property="BorderBrush" Value="#F05A7E" />
+            <Setter Property="Foreground" Value="#FFF5F8" />
+            <Setter Property="FontSize" Value="25" />
+            <Setter Property="FontWeight" Value="Bold" />
+        </Style>
+        <Style Selector="Button.esittir:pointerover /template/ ContentPresenter">
+            <Setter Property="Background" Value="#F55C81" />
+            <Setter Property="BorderBrush" Value="#E64A70" />
+            <Setter Property="Foreground" Value="#FFF5F8" />
+        </Style>
+        <Style Selector="Button.esittir:pressed /template/ ContentPresenter">
+            <Setter Property="Background" Value="#E64A70" />
+            <Setter Property="Foreground" Value="#FFF5F8" />
+        </Style>
+    </Window.Styles>
+
+    <Grid RowDefinitions="Auto,*" Margin="18" RowSpacing="16">
+        <Border Grid.Row="0"
+                Background="#FFF8FB"
+                BorderBrush="#F8BBD0"
+                BorderThickness="1.8"
+                CornerRadius="22"
+                Padding="16,12"
+                BoxShadow="0 4 14 0 #26FF6F91">
+            <StackPanel Spacing="4">
+                <TextBlock x:Name="TxtIslemGecmisi"
+                           Text="🌸"
+                           Foreground="#A4718F"
+                           FontSize="14"
+                           HorizontalAlignment="Right"
+                           TextTrimming="CharacterEllipsis" />
+
+                <TextBlock x:Name="TxtEkran"
+                           Text="0"
+                           Foreground="#4A2545"
+                           FontSize="36"
+                           FontWeight="Bold"
+                           HorizontalAlignment="Right"
+                           VerticalAlignment="Center"
+                           MinHeight="46" />
+
+                <Border x:Name="UyariKutusu"
+                        IsVisible="False"
+                        Background="#FFE0EA"
+                        BorderBrush="#FF9AA2"
+                        BorderThickness="1.2"
+                        CornerRadius="12"
+                        Padding="10,6"
+                        Margin="0,4,0,0">
+                    <TextBlock x:Name="TxtUyari"
+                               Foreground="#9E2A55"
+                               FontSize="12.5"
+                               FontWeight="SemiBold"
+                               TextWrapping="Wrap"
+                               TextAlignment="Center" />
+                </Border>
+            </StackPanel>
+        </Border>
+
+        <Grid Grid.Row="1"
+              RowDefinitions="*,*,*,*,*"
+              ColumnDefinitions="*,*,*,*"
+              RowSpacing="11"
+              ColumnSpacing="11">
+
+            <Button Grid.Row="0" Grid.Column="0" Grid.ColumnSpan="2" Content="C" Classes="hesapBtn yardimci" Click="TemizleButonu_Click" />
+            <Button Grid.Row="0" Grid.Column="2" Content="←" Classes="hesapBtn yardimci" Click="SilButonu_Click" />
+            <Button Grid.Row="0" Grid.Column="3" Content="÷" Tag="/" Classes="hesapBtn islem" Click="IslemButonu_Click" />
+
+            <Button Grid.Row="1" Grid.Column="0" Content="7" Classes="hesapBtn sayi" Click="SayiButonu_Click" />
+            <Button Grid.Row="1" Grid.Column="1" Content="8" Classes="hesapBtn sayi" Click="SayiButonu_Click" />
+            <Button Grid.Row="1" Grid.Column="2" Content="9" Classes="hesapBtn sayi" Click="SayiButonu_Click" />
+            <Button Grid.Row="1" Grid.Column="3" Content="×" Tag="*" Classes="hesapBtn islem" Click="IslemButonu_Click" />
+
+            <Button Grid.Row="2" Grid.Column="0" Content="4" Classes="hesapBtn sayi" Click="SayiButonu_Click" />
+            <Button Grid.Row="2" Grid.Column="1" Content="5" Classes="hesapBtn sayi" Click="SayiButonu_Click" />
+            <Button Grid.Row="2" Grid.Column="2" Content="6" Classes="hesapBtn sayi" Click="SayiButonu_Click" />
+            <Button Grid.Row="2" Grid.Column="3" Content="-" Tag="-" Classes="hesapBtn islem" Click="IslemButonu_Click" />
+
+            <Button Grid.Row="3" Grid.Column="0" Content="1" Classes="hesapBtn sayi" Click="SayiButonu_Click" />
+            <Button Grid.Row="3" Grid.Column="1" Content="2" Classes="hesapBtn sayi" Click="SayiButonu_Click" />
+            <Button Grid.Row="3" Grid.Column="2" Content="3" Classes="hesapBtn sayi" Click="SayiButonu_Click" />
+            <Button Grid.Row="3" Grid.Column="3" Content="+" Tag="+" Classes="hesapBtn islem" Click="IslemButonu_Click" />
+
+            <Button Grid.Row="4" Grid.Column="0" Grid.ColumnSpan="2" Content="0" Classes="hesapBtn sayi" Click="SayiButonu_Click" />
+            <Button Grid.Row="4" Grid.Column="2" Content="." Classes="hesapBtn sayi" Click="NoktaButonu_Click" />
+            <Button Grid.Row="4" Grid.Column="3" Content="=" Classes="hesapBtn esittir" Click="EsittirButonu_Click" />
+        </Grid>
+    </Grid>
+</Window>
